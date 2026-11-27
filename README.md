@@ -120,13 +120,15 @@ npm install
 npm run ios       # or: npm run android
 ```
 
+`@flowx/react-native-ui-toolkit` patches `react-native-pdf-renderer` from its `postinstall` script, so that document previews report page events on iOS. If your package manager blocks dependency install scripts, allow it once (npm 11: `npm install-scripts approve @flowx/react-native-ui-toolkit`; pnpm 10: add it to `onlyBuiltDependencies`; Bun: add it to `trustedDependencies`). The toolkit's config plugin in `app.json` also applies the patch at `npx expo prebuild`.
+
 If Metro complains about Expo dependency versions, run `npx expo install --fix`.
 
 If a `react-native-worklets/plugin` babel error appears, ensure both `react-native-reanimated` and `react-native-worklets` are installed — they are required by the FlowX RN SDK and `babel-preset-expo`.
 
 ## Documentation
 
-- [FlowX React Native Renderer](https://docs.flowx.ai/5.9/sdks/react-native-renderer)
+- [FlowX React Native Renderer](https://docs.flowx.ai/6.x/sdks/react-native-renderer)
 - [Expo Router](https://docs.expo.dev/router/introduction/)
 
 ## License
